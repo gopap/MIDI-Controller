@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CT-S300 Commander</title>
+<link rel="stylesheet" href="style.css"></head><body><main>
+<div class="bar"><h1>CT-S300 Commander</h1><span class="chip" id="cU">USB: off</span></div>
+<div class="bar" style="margin-top:10px">
+  <button class="pri" id="bUsb">Connect USB MIDI</button>
+  <button id="bEdit">Edit layout</button>
+  <button id="bPanic">Panic</button>
+</div>
+<div id="warn" class="warn"></div>
+<details><summary>Connection settings</summary>
+  <div class="row">
+    <label>Output → CT-S300<select id="sOut"><option value="">None</option></select></label>
+    <label>Controller input<select id="sIn"><option value="all">All inputs</option></select></label>
+    <label style="max-width:100px">Channel<select id="sCh"></select></label>
+  </div>
+  <div class="row"><label class="ck"><input type="checkbox" id="kBank"> Send bank select with tones</label><label class="ck"><input type="checkbox" id="kThru"> Pass other input through to output</label></div>
+</details>
+
+<div id="tabs"></div>
+<div id="pgbar" class="row" style="display:none;margin:0 0 8px"><label>Page name<input type="text" id="pgName"></label><button id="bAddPg">+ Page</button><button id="bDelPg">Delete page</button><button id="bAddCtl" class="pri">+ Control</button></div>
+<div id="grid"></div>
+<div class="panel" id="panel"></div>
+
+<div id="keysWrap"><div class="bar" style="margin-bottom:6px"><button id="bKeys">Keys</button><button id="oDn">Octave −</button><span id="oLb" class="chip"></span><button id="oUp">Octave +</button></div><div id="keys"></div></div>
+
+<details><summary>Backup / restore layout</summary>
+  <div class="row"><button id="bExp">Show layout JSON</button><button id="bImp">Load from box</button><button id="bRst">Reset to defaults</button></div>
+  <textarea id="io" rows="5" style="margin-top:8px" placeholder="Layout JSON appears here. Paste JSON and press Load."></textarea>
+</details>
+<details open><summary>Activity</summary><div id="log">Waiting for MIDI…</div></details>
+</main>
+<script src="script.js"></script></body></html>
